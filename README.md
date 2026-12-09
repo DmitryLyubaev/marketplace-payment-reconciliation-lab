@@ -34,6 +34,8 @@ Stripe sandbox validation is deferred. The SDK supplies TypeScript types at comp
 
 The implementation commit `84d6d961e8e264abe0e6ae6932d55b67a51f36da` passed type checking, all six Vitest tests, and the CLI demo on Windows with Node.js 24 and on Ubuntu in [GitHub Actions](https://github.com/DmitryLyubaev/marketplace-payment-reconciliation-lab/actions/runs/48230022723).
 
+The [fixture checks workflow](https://github.com/DmitryLyubaev/marketplace-payment-reconciliation-lab/actions/workflows/fixture-checks.yml) shows the latest runs, including the Vitest update.
+
 The refund brought all five reported balances to A$0.00 before processor fees. Replaying the six event deliveries left one order, six event receipts, and six financial movements.
 
 ## CV bullet
