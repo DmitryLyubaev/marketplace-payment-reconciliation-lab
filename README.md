@@ -29,3 +29,13 @@ The `transfer.reversed` and `application_fee.refunded` events contain parent sna
 The fixture delivers parent events first. A delivery with a missing parent rolls back and can be retried after the parent is recorded.
 
 Stripe sandbox validation is deferred. The SDK supplies TypeScript types at compile time, and every runtime path uses local fixtures. This demonstration covers order-level effects before processor fees. Bank payouts, partial refunds, and multi-seller orders are outside its scope.
+
+## Verification
+
+The implementation commit `84d6d961e8e264abe0e6ae6932d55b67a51f36da` passed type checking, all six Vitest tests, and the CLI demo on Windows with Node.js 24 and on Ubuntu in [GitHub Actions](https://github.com/DmitryLyubaev/marketplace-payment-reconciliation-lab/actions/runs/48230022723).
+
+The refund brought all five reported balances to A$0.00 before processor fees. Replaying the six event deliveries left one order, six event receipts, and six financial movements.
+
+## CV bullet
+
+- Built a TypeScript and SQLite Stripe Connect reconciliation lab that linked a synthetic destination charge to its full refund, transfer reversal, and fee refund, and verified that duplicate deliveries left the ledger unchanged.
